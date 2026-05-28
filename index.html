@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhanu Kumar &times; Sleek &middot; Proof of Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --bg:     #f7f5f2;
+  --bg2:    #ffffff;
+  --bg3:    #f0ede8;
+  --bg4:    #e8e3db;
+  --bg5:    #ddd7cc;
+  --bdr:    rgba(0,0,0,0.08);
+  --bmd:    rgba(0,0,0,0.15);
+  --blg:    rgba(0,0,0,0.25);
+  --t1:     #1a1714;
+  --t2:     #6b6459;
+  --t3:     #a89f92;
+  --sk:     #e8520a;
+  --skdim:  rgba(232,82,10,0.09);
+  --skglow: rgba(232,82,10,0.18);
+  --skt:    #c44408;
+  --grn:    #1a7a4a;
+  --gdim:   rgba(26,122,74,0.09);
+  --gt:     #1a7a4a;
+  --red:    #c0392b;
+  --rddim:  rgba(192,57,43,0.08);
+  --rdt:    #c0392b;
+  --blu:    #1a4fa0;
+  --bludim: rgba(26,79,160,0.08);
+  --blut:   #1a4fa0;
+  --amb:    #b07d10;
+  --adim:   rgba(176,125,16,0.09);
+  --at:     #8a6108;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --shadow: 0 2px 12px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.05);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
+}
+
+html{scroll-behavior:smooth;scroll-padding-top:62px;}
+body{
+  background:var(--bg);color:var(--t1);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;
+  line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+
+/* READING BAR */
+.rbar{position:fixed;top:0;left:0;height:2px;background:var(--sk);z-index:500;transition:width 0.08s linear;width:0%;}
+
+/* NAV */
+.nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(247,245,242,0.95);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--bdr);padding:0 5vw;
+}
+.nav-i{
+  max-width:1120px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  height:56px;gap:16px;flex-wrap:nowrap;
+}
+.nav-logo{
+  font-family:'JetBrains Mono',monospace;font-size:12px;
+  color:var(--t1);letter-spacing:0.03em;white-space:nowrap;flex-shrink:0;
+}
+.nav-logo .x{color:var(--t3);margin:0 6px;}
+.nav-links{display:flex;gap:3px;flex-wrap:wrap;}
+.np{
+  font-size:12px;font-weight:500;padding:5px 13px;
+  border-radius:100px;border:1px solid var(--bdr);
+  color:var(--t2);background:transparent;
+  text-decoration:none;transition:all 0.15s;white-space:nowrap;
+}
+.np:hover{border-color:var(--bmd);color:var(--t1);}
+.np.cta{background:var(--sk);border-color:var(--sk);color:#fff;}
+.np.cta:hover{background:var(--skt);border-color:var(--skt);}
+
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;flex-shrink:0;}
+.hamburger span{display:block;width:20px;height:1.5px;background:var(--t1);border-radius:2px;transition:transform 0.3s,opacity 0.3s;}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+
+.mob-menu{display:none;position:fixed;inset:0;top:56px;background:var(--bg);z-index:190;flex-direction:column;padding:28px 5vw;gap:0;border-top:1px solid var(--bdr);}
+.mob-menu.open{display:flex;}
+.mob-menu a{display:block;font-size:20px;font-family:'Playfair Display',serif;font-weight:600;color:var(--t1);text-decoration:none;padding:16px 0;border-bottom:1px solid var(--bdr);letter-spacing:-0.01em;}
+.mob-menu a:last-child{border-bottom:none;}
+.mob-menu a.cta-mob{color:var(--sk);}
+
+@media(max-width:760px){.nav-links{display:none;}.hamburger{display:flex;}}
+
+/* LAYOUT */
+.wrap{max-width:1120px;margin:0 auto;padding:0 5vw;}
+section{padding:80px 0;border-bottom:1px solid var(--bdr);}
+
+/* ============================
+   HERO / COVER
+============================ */
+.cover{
+  padding:100px 0 80px;
+  border-bottom:1px solid var(--bdr);
+  position:relative;overflow:hidden;
+}
+.cover::before{
+  content:'';position:absolute;
+  right:-160px;top:-120px;
+  width:560px;height:560px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(232,82,10,0.07) 0%,transparent 70%);
+  pointer-events:none;
+}
+.cover-kicker{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--sk);margin-bottom:24px;
+  display:flex;align-items:center;gap:10px;
+}
+.cover-kicker::before{content:'';display:block;width:28px;height:1px;background:var(--sk);}
+.cover-headline{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(36px,5.5vw,68px);
+  font-weight:700;line-height:1.1;
+  letter-spacing:-0.02em;color:var(--t1);
+  max-width:820px;margin-bottom:28px;
+}
+.cover-headline em{font-style:italic;color:var(--sk);}
+.cover-body{
+  font-size:17px;color:var(--t2);font-weight:300;
+  line-height:1.75;max-width:600px;margin-bottom:40px;
+}
+.cover-body strong{color:var(--t1);font-weight:500;}
+.cover-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--sk);color:#fff;
+  font-size:14px;font-weight:600;
+  padding:11px 22px;border-radius:100px;
+  text-decoration:none;transition:all 0.18s;border:none;cursor:pointer;
+}
+.btn-primary:hover{background:var(--skt);}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  background:transparent;color:var(--t2);
+  font-size:14px;font-weight:500;
+  padding:11px 22px;border-radius:100px;
+  text-decoration:none;border:1px solid var(--bdr);
+  transition:all 0.18s;
+}
+.btn-ghost:hover{border-color:var(--bmd);color:var(--t1);}
+.cover-meta{
+  display:flex;flex-wrap:wrap;gap:24px;
+  margin-top:48px;padding-top:32px;border-top:1px solid var(--bdr);
+}
+.cm-item{display:flex;flex-direction:column;gap:4px;}
+.cm-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3);}
+.cm-val{font-size:14px;font-weight:500;color:var(--t1);}
+
+/* ============================
+   SECTION HEADER
+============================ */
+.sec-kicker{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--sk);margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;
+}
+.sec-kicker::before{content:'';display:block;width:20px;height:1px;background:var(--sk);}
+.sec-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(24px,3.2vw,38px);
+  font-weight:600;line-height:1.2;
+  letter-spacing:-0.02em;color:var(--t1);
+  margin-bottom:12px;
+}
+.sec-title em{font-style:italic;}
+.sec-sub{
+  font-size:16px;color:var(--t2);font-weight:300;
+  line-height:1.72;max-width:640px;margin-bottom:40px;
+}
+.sec-sub strong{color:var(--t1);font-weight:500;}
+
+/* ============================
+   SITUATION ANALYSIS
+============================ */
+.obs-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+@media(max-width:640px){.obs-grid{grid-template-columns:1fr;}}
+.obs-card{
+  background:var(--bg2);border:1px solid var(--bdr);
+  border-radius:var(--radius);padding:22px 24px;
+  box-shadow:var(--shadow);
+}
+.obs-card:nth-child(3){grid-column:1/-1;}
+@media(max-width:640px){.obs-card:nth-child(3){grid-column:auto;}}
+.obs-tag{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px;
+  display:inline-block;padding:3px 10px;border-radius:4px;
+}
+.obs-tag.str{background:var(--gdim);color:var(--gt);border:1px solid rgba(26,122,74,0.2);}
+.obs-tag.ten{background:var(--skdim);color:var(--skt);border:1px solid rgba(232,82,10,0.2);}
+.obs-tag.opp{background:var(--bludim);color:var(--blut);border:1px solid rgba(26,79,160,0.2);}
+.obs-card h4{
+  font-family:'Playfair Display',serif;font-size:16px;font-weight:600;
+  color:var(--t1);margin-bottom:10px;line-height:1.35;
+}
+.obs-card p{font-size:14px;color:var(--t2);line-height:1.72;font-weight:300;}
+.obs-card p strong{color:var(--t1);font-weight:500;}
+
+/* ============================
+   JOURNEY AUDIT
+============================ */
+.journey-wrap{background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);}
+.journey-tabs{
+  display:flex;gap:0;border-bottom:1px solid var(--bdr);
+  background:var(--bg3);overflow-x:auto;
+}
+.jtab{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  padding:14px 20px;border:none;background:transparent;
+  color:var(--t3);cursor:pointer;
+  transition:all 0.18s;letter-spacing:0.04em;white-space:nowrap;
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+}
+.jtab.on{color:var(--sk);border-bottom-color:var(--sk);background:var(--bg2);}
+.jtab:hover:not(.on){color:var(--t2);}
+.jpanel{display:none;padding:32px;}
+.jpanel.on{display:block;}
+@media(max-width:600px){.jpanel{padding:24px 20px;}}
+
+/* Journey steps */
+.jsteps{display:flex;flex-direction:column;gap:0;}
+.jstep{
+  display:grid;grid-template-columns:36px 1fr;
+  gap:16px;padding:20px 0;border-bottom:1px solid var(--bdr);
+  align-items:flex-start;
+}
+.jstep:last-child{border-bottom:none;}
+.jstep-num{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--bg3);border:1px solid var(--bdr);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  color:var(--t3);flex-shrink:0;margin-top:3px;
+}
+.jstep.friction .jstep-num{background:var(--rddim);border-color:rgba(192,57,43,0.2);color:var(--rdt);}
+.jstep.good .jstep-num{background:var(--gdim);border-color:rgba(26,122,74,0.2);color:var(--gt);}
+.jstep-body{}
+.jstep-title{font-size:15px;font-weight:600;color:var(--t1);margin-bottom:5px;}
+.jstep-desc{font-size:14px;color:var(--t2);line-height:1.68;font-weight:300;}
+.jstep-desc strong{color:var(--t1);font-weight:500;}
+.jstep-flag{
+  display:inline-flex;align-items:center;gap:5px;
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  padding:3px 9px;border-radius:4px;margin-top:8px;letter-spacing:0.05em;
+}
+.jstep-flag.friction{background:var(--rddim);color:var(--rdt);border:1px solid rgba(192,57,43,0.18);}
+.jstep-flag.good{background:var(--gdim);color:var(--gt);border:1px solid rgba(26,122,74,0.18);}
+.jstep-flag.opp{background:var(--skdim);color:var(--skt);border:1px solid rgba(232,82,10,0.18);}
+
+.insight-box{
+  background:var(--bg3);border-left:3px solid var(--sk);
+  border-radius:0 12px 12px 0;padding:14px 18px;
+  font-size:14px;color:var(--t2);line-height:1.72;
+  margin-top:24px;font-weight:300;
+}
+.insight-box strong{color:var(--t1);font-weight:500;}
+
+/* ============================
+   FEATURE BRIEF
+============================ */
+.fb-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:680px){.fb-grid{grid-template-columns:1fr;}}
+.fb-card{
+  background:var(--bg2);border:1px solid var(--bdr);
+  border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.fb-header{
+  padding:20px 22px 16px;border-bottom:1px solid var(--bdr);
+  background:var(--bg3);
+}
+.fb-priority{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;
+}
+.fb-priority.p1{color:var(--rdt);}
+.fb-priority.p2{color:var(--skt);}
+.fb-priority.p3{color:var(--amb);}
+.fb-title{
+  font-family:'Playfair Display',serif;font-size:17px;
+  font-weight:600;color:var(--t1);line-height:1.3;
+}
+.fb-body{padding:20px 22px;}
+.fb-row{margin-bottom:14px;}
+.fb-row:last-child{margin-bottom:0;}
+.fb-label{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--t3);margin-bottom:5px;
+}
+.fb-text{font-size:14px;color:var(--t2);line-height:1.65;font-weight:300;}
+.fb-text strong{color:var(--t1);font-weight:500;}
+.fb-metrics{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;
+  padding-top:14px;border-top:1px solid var(--bdr);
+}
+.fb-metric{
+  background:var(--bg3);border:1px solid var(--bdr);
+  border-radius:8px;padding:8px 12px;
+}
+.fb-metric-v{
+  font-family:'Playfair Display',serif;font-size:18px;
+  font-weight:600;color:var(--sk);line-height:1;margin-bottom:3px;
+}
+.fb-metric-l{font-size:11px;color:var(--t3);line-height:1.4;}
+
+/* ============================
+   MESSAGING WORK
+============================ */
+.msg-tabs{
+  display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap;
+}
+.mtab{
+  font-size:13px;font-weight:500;
+  padding:7px 16px;border-radius:100px;border:1px solid var(--bdr);
+  color:var(--t2);background:transparent;cursor:pointer;
+  transition:all 0.18s;
+}
+.mtab.on{background:var(--sk);border-color:var(--sk);color:#fff;}
+.mtab:hover:not(.on){border-color:var(--bmd);color:var(--t1);}
+
+.mpanel{display:none;}
+.mpanel.on{display:block;}
+
+.msg-card{background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);}
+.msg-header{
+  padding:22px 26px 18px;background:var(--bg3);border-bottom:1px solid var(--bdr);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+}
+.msg-channel{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--t3);}
+.msg-badge{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  padding:3px 10px;border-radius:100px;letter-spacing:0.06em;
+}
+.msg-badge.hook{background:var(--skdim);color:var(--skt);border:1px solid rgba(232,82,10,0.2);}
+.msg-badge.nurture{background:var(--bludim);color:var(--blut);border:1px solid rgba(26,79,160,0.2);}
+.msg-badge.retain{background:var(--gdim);color:var(--gt);border:1px solid rgba(26,122,74,0.2);}
+.msg-body{padding:26px 28px;}
+.msg-headline{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(18px,2.2vw,24px);
+  font-weight:600;color:var(--t1);line-height:1.25;
+  letter-spacing:-0.02em;margin-bottom:12px;
+}
+.msg-copy{font-size:15px;color:var(--t2);line-height:1.78;font-weight:300;margin-bottom:16px;}
+.msg-copy strong{color:var(--t1);font-weight:500;}
+.msg-rationale{
+  font-size:13px;color:var(--t3);font-style:italic;
+  line-height:1.65;padding-top:14px;border-top:1px solid var(--bdr);
+}
+.msg-rationale strong{color:var(--t2);font-style:normal;}
+
+/* ============================
+   PERSONAS
+============================ */
+.persona-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
+@media(max-width:640px){.persona-grid{grid-template-columns:1fr;}}
+.ptab{
+  background:var(--bg2);border:1px solid var(--bdr);
+  border-radius:var(--radius);padding:18px 20px;
+  cursor:pointer;transition:all 0.2s;user-select:none;
+  box-shadow:var(--shadow);
+}
+.ptab:hover{border-color:var(--bmd);}
+.ptab.on{border-color:var(--sk);background:var(--bg2);box-shadow:0 0 0 2px var(--skdim),var(--shadow);}
+.pt-icon{font-size:24px;display:block;margin-bottom:10px;}
+.pt-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;color:var(--t1);margin-bottom:4px;letter-spacing:-0.01em;}
+.pt-desc{font-size:12px;color:var(--t2);line-height:1.55;font-weight:300;}
+.p-output{background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--radius-lg);padding:28px 30px;display:none;box-shadow:var(--shadow);}
+.p-output.on{display:block;}
+@media(max-width:600px){.p-output{padding:22px 18px;}}
+.p-otag{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--skt);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px;}
+.p-ohd{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(18px,2.5vw,26px);
+  font-weight:600;color:var(--t1);line-height:1.2;
+  letter-spacing:-0.02em;margin-bottom:14px;
+}
+.p-obody{font-size:15px;color:var(--t2);line-height:1.78;font-weight:300;}
+.p-obody strong{color:var(--t1);font-weight:500;}
+.p-olist{margin:14px 0 0;padding:0;}
+.p-olist li{
+  font-size:14px;color:var(--t2);line-height:1.68;font-weight:300;
+  padding:8px 0;border-bottom:1px solid var(--bdr);
+  display:flex;align-items:flex-start;gap:10px;list-style:none;
+}
+.p-olist li:last-child{border-bottom:none;}
+.p-olist li::before{content:'·';color:var(--sk);font-size:18px;line-height:1.1;flex-shrink:0;}
+.p-prompt{
+  background:var(--bg3);border:1px solid var(--bdr);border-radius:12px;
+  padding:18px 22px;text-align:center;
+  font-size:14px;color:var(--t3);font-style:italic;margin-top:4px;
+}
+
+/* ============================
+   GROWTH IDEAS
+============================ */
+.idea-list{display:flex;flex-direction:column;gap:10px;}
+.idea{
+  background:var(--bg2);border:1px solid var(--bdr);
+  border-radius:var(--radius);padding:22px 24px;
+  display:grid;grid-template-columns:40px 1fr;gap:18px;
+  align-items:flex-start;box-shadow:var(--shadow);
+  transition:border-color 0.18s,box-shadow 0.18s;
+}
+.idea:hover{border-color:var(--bmd);box-shadow:var(--shadow-lg);}
+.idea-num{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--skdim);border:1px solid rgba(232,82,10,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:13px;
+  color:var(--skt);font-weight:500;flex-shrink:0;
+}
+.idea-title{
+  font-family:'Playfair Display',serif;font-size:16px;
+  font-weight:600;color:var(--t1);margin-bottom:6px;
+}
+.idea-body{font-size:14px;color:var(--t2);line-height:1.7;font-weight:300;}
+.idea-body strong{color:var(--t1);font-weight:500;}
+.idea-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+.idea-tag{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  padding:3px 9px;border-radius:4px;letter-spacing:0.04em;
+}
+.idea-tag.quick{background:var(--gdim);color:var(--gt);border:1px solid rgba(26,122,74,0.18);}
+.idea-tag.medium{background:var(--skdim);color:var(--skt);border:1px solid rgba(232,82,10,0.18);}
+.idea-tag.long{background:var(--bludim);color:var(--blut);border:1px solid rgba(26,79,160,0.18);}
+.idea-tag.data{background:var(--adim);color:var(--at);border:1px solid rgba(176,125,16,0.18);}
+
+/* ============================
+   OTHER RELEVANT WORK
+============================ */
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+@media(max-width:720px){.work-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:460px){.work-grid{grid-template-columns:1fr;}}
+.wcard{
+  background:var(--bg2);border:1px solid var(--bdr);
+  border-radius:var(--radius);padding:20px 22px;
+  text-decoration:none;display:flex;flex-direction:column;
+  gap:8px;transition:border-color 0.2s,box-shadow 0.2s;
+  box-shadow:var(--shadow);
+}
+.wcard:hover{border-color:var(--sk);box-shadow:var(--shadow-lg);}
+.wcard-co{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--skt);margin-bottom:2px;
+}
+.wcard-title{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;color:var(--t1);line-height:1.3;}
+.wcard-desc{font-size:13px;color:var(--t2);line-height:1.6;font-weight:300;flex:1;}
+.wcard-link{
+  font-size:12px;color:var(--t3);display:flex;
+  align-items:center;gap:5px;margin-top:4px;
+  font-family:'JetBrains Mono',monospace;
+}
+.wcard-link svg{flex-shrink:0;}
+
+/* ============================
+   FOOTER
+============================ */
+.footer{padding:48px 0;border-top:1px solid var(--bdr);}
+.footer-i{
+  max-width:1120px;margin:0 auto;padding:0 5vw;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:16px;
+}
+.footer-brand{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--t3);letter-spacing:0.04em;}
+.footer-links{display:flex;gap:16px;flex-wrap:wrap;}
+.footer-links a{font-size:13px;color:var(--t2);text-decoration:none;transition:color 0.15s;}
+.footer-links a:hover{color:var(--t1);}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--bdr);margin:32px 0;}
+
+/* FADE-IN */
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity 0.55s ease,transform 0.55s ease;}
+.fade-in.visible{opacity:1;transform:none;}
+
+/* CALLOUT */
+.callout{
+  background:var(--skdim);border:1px solid rgba(232,82,10,0.18);
+  border-radius:var(--radius);padding:18px 22px;
+  font-size:14px;color:var(--t1);line-height:1.7;margin:24px 0;
+}
+.callout strong{font-weight:600;}
+
+/* STAT ROW */
+.stat-row{display:flex;flex-wrap:wrap;gap:24px;margin:32px 0;}
+.stat{flex:1;min-width:120px;}
+.stat-val{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(28px,4vw,42px);font-weight:700;
+  color:var(--sk);line-height:1;margin-bottom:5px;
+}
+.stat-label{font-size:13px;color:var(--t2);font-weight:300;line-height:1.4;}
+
+/* TWO-COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;}
+@media(max-width:680px){.two-col{grid-template-columns:1fr;}}
+
+/* TABLE */
+.tbl-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--bdr);box-shadow:var(--shadow);}
+table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:520px;}
+table.tbl thead th{
+  text-align:left;padding:12px 16px;
+  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--t3);background:var(--bg3);border-bottom:1px solid var(--bdr);
+}
+table.tbl tbody td{padding:13px 16px;border-bottom:1px solid var(--bdr);color:var(--t2);font-weight:300;vertical-align:top;line-height:1.6;}
+table.tbl tbody tr:last-child td{border-bottom:none;}
+table.tbl tbody td:first-child{color:var(--t1);font-weight:500;}
+table.tbl tbody tr:hover td{background:var(--bg3);}
+
+/* TAG PILL */
+.tag{
+  display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10px;
+  padding:3px 9px;border-radius:4px;letter-spacing:0.05em;margin-right:4px;margin-bottom:4px;
+}
+.tag.sk{background:var(--skdim);color:var(--skt);border:1px solid rgba(232,82,10,0.18);}
+.tag.grn{background:var(--gdim);color:var(--gt);border:1px solid rgba(26,122,74,0.18);}
+.tag.blu{background:var(--bludim);color:var(--blut);border:1px solid rgba(26,79,160,0.18);}
+
+@media(max-width:600px){
+  .cover{padding:64px 0 56px;}
+  section{padding:56px 0;}
+}
+</style>
+</head>
+<body>
+
+<div class="rbar" id="rbar"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-i">
+    <div class="nav-logo">Bhanu Kumar<span class="x">&times;</span>Sleek</div>
+    <div class="nav-links">
+      <a href="#situation" class="np">Situation</a>
+      <a href="#journeys" class="np">Journey Audit</a>
+      <a href="#briefs" class="np">Feature Briefs</a>
+      <a href="#messaging" class="np">Messaging</a>
+      <a href="#growth" class="np">Growth</a>
+      <a href="#work" class="np">Other Work</a>
+      <a href="https://drive.google.com/file/d/19OUPvLM5PK-Wslx9KpT8XpWXA01b8Bvq/view" target="_blank" class="np cta">Resume</a>
+    </div>
+    <button class="hamburger" id="hmb" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mob-menu" id="mobmenu">
+  <a href="#situation" onclick="closeMob()">Situation</a>
+  <a href="#journeys" onclick="closeMob()">Journey Audit</a>
+  <a href="#briefs" onclick="closeMob()">Feature Briefs</a>
+  <a href="#messaging" onclick="closeMob()">Messaging</a>
+  <a href="#growth" onclick="closeMob()">Growth</a>
+  <a href="#work" onclick="closeMob()">Other Work</a>
+  <a href="https://drive.google.com/file/d/19OUPvLM5PK-Wslx9KpT8XpWXA01b8Bvq/view" target="_blank" class="cta-mob">Resume</a>
+</div>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="wrap">
+    <div class="cover-kicker fade-in">Product thinking for Sleek</div>
+    <h1 class="cover-headline fade-in">Making the <em>back-office</em> feel less like a back-office</h1>
+    <p class="cover-body fade-in">Sleek has built a genuinely useful operating system for micro SMEs. The product works. The question is whether the experience of <strong>discovering, adopting, and expanding</strong> across it works equally well. That's what this document explores.</p>
+    <div class="cover-actions fade-in">
+      <a href="#journeys" class="btn-primary">See the Journey Audit &darr;</a>
+      <a href="mailto:bhanukumar0902@gmail.com" class="btn-ghost">Get in touch</a>
+    </div>
+    <div class="cover-meta fade-in">
+      <div class="cm-item"><span class="cm-label">Focus</span><span class="cm-val">User journeys, feature briefs, growth</span></div>
+      <div class="cm-item"><span class="cm-label">Role context</span><span class="cm-val">PM, Marketing &amp; Growth</span></div>
+      <div class="cm-item"><span class="cm-label">Markets</span><span class="cm-val">Singapore &middot; India-relevant angles</span></div>
+      <div class="cm-item"><span class="cm-label">By</span><span class="cm-val"><a href="https://linkedin.com/in/bhanuexcalibur" target="_blank" style="color:var(--t1);text-decoration:none;">Bhanu Kumar</a></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SITUATION -->
+<section id="situation">
+  <div class="wrap">
+    <div class="sec-kicker fade-in">Situation</div>
+    <h2 class="sec-title fade-in">Where Sleek sits right now</h2>
+    <p class="sec-sub fade-in">Sleek is profitable in Singapore, holds a Major Payment Institution licence from MAS, and has just closed a Series B. The platform bundles incorporation, SleekBooks accounting, payroll, secretarial, and a business account. That breadth is the asset. It's also where the product challenge lives.</p>
+
+    <div class="stat-row fade-in">
+      <div class="stat">
+        <div class="stat-val">450K+</div>
+        <div class="stat-label">businesses served across 110 countries</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">15K+</div>
+        <div class="stat-label">active customers across four markets</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">4</div>
+        <div class="stat-label">markets: SG, HK, AU, UK</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">B Corp</div>
+        <div class="stat-label">certified, alongside Patagonia and P&amp;G</div>
+      </div>
+    </div>
+
+    <div class="obs-grid fade-in">
+      <div class="obs-card">
+        <span class="obs-tag str">Strength</span>
+        <h4>The integrated loop is a real moat</h4>
+        <p>No competitor bundles incorporation + accounting + a licensed business account at the same price point. When all three are active, switching cost is genuinely high. The opportunity is getting more customers into that full loop faster.</p>
+      </div>
+      <div class="obs-card">
+        <span class="obs-tag ten">Tension</span>
+        <h4>SME founders don't think in product categories</h4>
+        <p>A founder incorporating a company isn't thinking "I need a bookkeeping tool." They're thinking "I need to stop worrying about compliance so I can focus on customers." Sleek's value prop works best when it's sold as peace of mind, not as a list of features. The product surface needs to reflect that.</p>
+      </div>
+      <div class="obs-card">
+        <span class="obs-tag opp">Opportunity</span>
+        <h4>Growth is in deepening attachment, not just acquisition</h4>
+        <p>Post-Series B, Sleek has a strong new-customer engine. The lever that moves revenue per customer is <strong>cross-product adoption</strong>: getting an incorporation customer to activate SleekBooks, then the business account, then expense management. Each activation likely doubles ARPU. That's where the PM/growth mandate actually lives.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY AUDIT -->
+<section id="journeys">
+  <div class="wrap">
+    <div class="sec-kicker fade-in">Journey Audit</div>
+    <h2 class="sec-title fade-in">Where the experience <em>breaks</em>, and where it shines</h2>
+    <p class="sec-sub fade-in">I mapped three critical journeys based on publicly available product information and the Sleek website. These aren't speculative, they're the paths every Sleek customer walks. Friction here = churn, expansion failure, or simply quiet non-adoption of bundled services.</p>
+
+    <div class="journey-wrap fade-in">
+      <div class="journey-tabs">
+        <button class="jtab on" onclick="switchJourney('j1',this)">INCORPORATION &rarr; ACCOUNTING</button>
+        <button class="jtab" onclick="switchJourney('j2',this)">ONBOARDING &rarr; BUSINESS ACCOUNT</button>
+        <button class="jtab" onclick="switchJourney('j3',this)">ACCOUNTING &rarr; TAX FILING</button>
+      </div>
+
+      <!-- Journey 1 -->
+      <div class="jpanel on" id="j1">
+        <p style="font-size:14px;color:var(--t2);margin-bottom:24px;font-weight:300;">The most valuable expansion journey Sleek has. A customer incorporates (the acquisition event), then needs to decide whether to also set up bookkeeping. Every day they don't activate SleekBooks, they're potentially using a competitor or doing nothing.</p>
+        <div class="jsteps">
+          <div class="jstep good">
+            <div class="jstep-num">1</div>
+            <div class="jstep-body">
+              <div class="jstep-title">Incorporation completes</div>
+              <div class="jstep-desc">Customer gets their certificate of incorporation, company number, and constitutional docs. Sleek pre-populates details. This part is genuinely smooth, and is the moment of maximum goodwill.</div>
+              <span class="jstep-flag good">+ Strong moment of delight</span>
+            </div>
+          </div>
+          <div class="jstep friction">
+            <div class="jstep-num">2</div>
+            <div class="jstep-body">
+              <div class="jstep-title">The "what next" moment</div>
+              <div class="jstep-desc">Post-incorporation, the customer is left to navigate a dashboard. The question "what should I do now with my finances?" is implicit, not guided. Many founders at this stage don't know what compliance requires of them in the first 90 days.</div>
+              <span class="jstep-flag friction">Friction: no contextual next-step guidance</span>
+            </div>
+          </div>
+          <div class="jstep friction">
+            <div class="jstep-num">3</div>
+            <div class="jstep-body">
+              <div class="jstep-title">SleekBooks upsell surface</div>
+              <div class="jstep-desc">The prompt to start accounting exists, but it competes with other CTAs. For a founder who doesn't understand Singapore's bookkeeping requirements, the value isn't yet visible. The feature needs <strong>consequence framing</strong>: "Your first AGM is in 12 months. Here's what you'll need."</div>
+              <span class="jstep-flag friction">Friction: value prop too feature-focused</span>
+              <span class="jstep-flag opp">Opp: time-based urgency is untapped</span>
+            </div>
+          </div>
+          <div class="jstep good">
+            <div class="jstep-num">4</div>
+            <div class="jstep-body">
+              <div class="jstep-title">SleekBooks activates with pre-filled data</div>
+              <div class="jstep-desc">Once a customer does activate SleekBooks, the fact that company details are already in the system is a strong delight moment. This should be made more explicit earlier in step 3.</div>
+              <span class="jstep-flag good">+ Pre-fill reduces activation friction</span>
+            </div>
+          </div>
+        </div>
+        <div class="insight-box">
+          <strong>Core observation:</strong> The moment between incorporation and accounting activation is a high-intent window that's currently under-engineered. A 3-email sequence starting day 0, framed around "your first 90 days as a Singapore company director," would move activation rate meaningfully. The content exists in Sleek's resources. It just needs to be sequenced into the product flow.
+        </div>
+      </div>
+
+      <!-- Journey 2 -->
+      <div class="jpanel" id="j2">
+        <p style="font-size:14px;color:var(--t2);margin-bottom:24px;font-weight:300;">Sleek's business account is a licensed SGD deposit account with DBS safeguarding. For a new company, this is extremely compelling. But the activation journey from dashboard to "account live" has steps that create unnecessary drop-off.</p>
+        <div class="jsteps">
+          <div class="jstep good">
+            <div class="jstep-num">1</div>
+            <div class="jstep-body">
+              <div class="jstep-title">Dashboard entry point</div>
+              <div class="jstep-desc">The "Open a business account" CTA is available from the main dashboard. Entry point is visible, which is good. The product premise (pre-filled data, no min balance, instant start) is genuinely strong.</div>
+              <span class="jstep-flag good">+ Pre-fill from incorporation is a real UX advantage</span>
+            </div>
+          </div>
+          <div class="jstep friction">
+            <div class="jstep-num">2</div>
+            <div class="jstep-body">
+              <div class="jstep-title">KYC / verification stage</div>
+              <div class="jstep-desc">Business accounts require MAS-mandated KYC. This is unavoidable, but the experience of hitting a multi-step verification wall after a smooth incorporation can feel like friction relative to expectations. Founders who just handed Sleek all their documents during incorporation may feel they're doing this twice.</div>
+              <span class="jstep-flag friction">Friction: document re-submission feels redundant</span>
+            </div>
+          </div>
+          <div class="jstep friction">
+            <div class="jstep-num">3</div>
+            <div class="jstep-body">
+              <div class="jstep-title">Waiting period communication</div>
+              <div class="jstep-desc">There's a "final checks" step before the account goes live. It's unclear from public-facing materials how long this takes and what happens in that window. Unmanaged waiting without a timeline is where trust erodes.</div>
+              <span class="jstep-flag friction">Friction: uncertainty is unmanaged</span>
+              <span class="jstep-flag opp">Opp: progress nudges with timeline would reduce support tickets</span>
+            </div>
+          </div>
+          <div class="jstep good">
+            <div class="jstep-num">4</div>
+            <div class="jstep-body">
+              <div class="jstep-title">Account live + first transaction</div>
+              <div class="jstep-desc">Once the account is active, the dashboard view with transaction history, balance, and linked bookkeeping is genuinely unified. The integration between account and SleekBooks is a strong product moat moment.</div>
+              <span class="jstep-flag good">+ Unified financial view is differentiated</span>
+            </div>
+          </div>
+        </div>
+        <div class="insight-box">
+          <strong>Core observation:</strong> KYC friction is real but manageable. The fix isn't removing KYC. It's framing it better. "You completed this once for incorporation. We're reusing most of it" with a visible progress bar and a specific timeline ("typically 1-2 business days") converts the waiting period from a trust deficit into a demonstration of diligence.
+        </div>
+      </div>
+
+      <!-- Journey 3 -->
+      <div class="jpanel" id="j3">
+        <p style="font-size:14px;color:var(--t2);margin-bottom:24px;font-weight:300;">Singapore companies must file with IRAS by 30 November. For many Sleek customers using SleekBooks, the expectation is that their accounting tool connects naturally to tax filing. This is the journey that converts accounting customers into long-term retained clients.</p>
+        <div class="jsteps">
+          <div class="jstep good">
+            <div class="jstep-num">1</div>
+            <div class="jstep-body">
+              <div class="jstep-title">Year-end accounts generated by SleekBooks</div>
+              <div class="jstep-desc">SleekBooks produces P&amp;L, balance sheet, cash flow statements with full audit trail. The output is audit-ready. Customers who have been diligent with their bookkeeping are in good shape at this stage.</div>
+              <span class="jstep-flag good">+ Strong data foundation if books are clean</span>
+            </div>
+          </div>
+          <div class="jstep friction">
+            <div class="jstep-num">2</div>
+            <div class="jstep-body">
+              <div class="jstep-title">Tax advisory handoff</div>
+              <div class="jstep-desc">Moving from automated bookkeeping to a human-assisted tax advisory step creates a tone shift. The product feels automated, then suddenly requires back-and-forth. For customers used to self-serve flows, this handoff to a Sleek accountant can feel abrupt.</div>
+              <span class="jstep-flag friction">Friction: automation-to-human handoff is jarring</span>
+            </div>
+          </div>
+          <div class="jstep good">
+            <div class="jstep-num">3</div>
+            <div class="jstep-body">
+              <div class="jstep-title">Dedicated accountant relationship</div>
+              <div class="jstep-desc">Sleek assigns a dedicated accountant to each client. This is actually a strong trust differentiator vs purely software solutions like Osome. The question is whether customers know this before they reach the tax step.</div>
+              <span class="jstep-flag good">+ Human touch is undermarketed upstream</span>
+            </div>
+          </div>
+          <div class="jstep friction">
+            <div class="jstep-num">4</div>
+            <div class="jstep-body">
+              <div class="jstep-title">IRAS e-filing confirmation</div>
+              <div class="jstep-desc">Customers want to know their filing went through without having to ask. A proactive "your tax return has been filed and accepted" notification with a reference number closes the loop. Without it, compliance anxiety remains even after the work is done.</div>
+              <span class="jstep-flag friction">Friction: closed-loop confirmation is unclear</span>
+              <span class="jstep-flag opp">Opp: compliance confidence is a retention driver</span>
+            </div>
+          </div>
+        </div>
+        <div class="insight-box">
+          <strong>Core observation:</strong> The dedicated accountant relationship is a genuine competitive advantage that isn't surfaced until customers need tax help. Introducing the accountant earlier in the bookkeeping journey as a named contact builds the relationship before it's needed under pressure, which is when customers actually compare Sleek to competitors.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE BRIEFS -->
+<section id="briefs">
+  <div class="wrap">
+    <div class="sec-kicker fade-in">Feature Briefs</div>
+    <h2 class="sec-title fade-in">Three bets worth <em>prioritizing</em></h2>
+    <p class="sec-sub fade-in">Based on the journey audit, here are three product investments with the highest ratio of impact to complexity. These aren't moonshots. They're the kind of targeted improvements that make existing customers feel like the product understands them.</p>
+
+    <div class="fb-grid fade-in">
+      <div class="fb-card">
+        <div class="fb-header">
+          <div class="fb-priority p1">P1 &middot; High impact</div>
+          <div class="fb-title">Post-Incorporation Activation Sequence</div>
+        </div>
+        <div class="fb-body">
+          <div class="fb-row">
+            <div class="fb-label">Problem</div>
+            <div class="fb-text">New incorporation customers have the highest intent and lowest product literacy. The dashboard doesn't meet them where they are.</div>
+          </div>
+          <div class="fb-row">
+            <div class="fb-label">Proposed change</div>
+            <div class="fb-text">A <strong>30-day smart checklist</strong> that appears in-dashboard immediately after incorporation. Not a generic onboarding flow: a compliance calendar specific to their company type, share structure, and financial year-end. Each item links directly to the relevant Sleek service.</div>
+          </div>
+          <div class="fb-row">
+            <div class="fb-label">Why this works</div>
+            <div class="fb-text">Founders don't want features. They want to not get things wrong. Framing activation as "compliance confidence" rather than "feature adoption" aligns with their actual motivation.</div>
+          </div>
+          <div class="fb-metrics">
+            <div class="fb-metric">
+              <div class="fb-metric-v">+SleekBooks activation</div>
+              <div class="fb-metric-l">primary metric</div>
+            </div>
+            <div class="fb-metric">
+              <div class="fb-metric-v">-Support tickets</div>
+              <div class="fb-metric-l">secondary metric</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fb-card">
+        <div class="fb-header">
+          <div class="fb-priority p1">P1 &middot; High impact</div>
+          <div class="fb-title">Meet Your Accountant: Earlier</div>
+        </div>
+        <div class="fb-body">
+          <div class="fb-row">
+            <div class="fb-label">Problem</div>
+            <div class="fb-text">The dedicated accountant relationship is only experienced under stress (tax season). It's never marketed as a benefit during the bookkeeping stage where customers are comparing Sleek to Xero or QuickBooks alone.</div>
+          </div>
+          <div class="fb-row">
+            <div class="fb-label">Proposed change</div>
+            <div class="fb-text">Within 7 days of SleekBooks activation, customers receive an introductory message from their assigned accountant with name and photo. Not an NPS survey: a short proactive check-in on whether their chart of accounts looks right. <strong>This is differentiated.</strong> No pure-software competitor does this.</div>
+          </div>
+          <div class="fb-row">
+            <div class="fb-label">Why this works</div>
+            <div class="fb-text">It turns an operational detail (you have an accountant) into an emotional benefit (someone is looking out for my books). Accountants who proactively reach out drive measurably higher retention across B2B SaaS products with human-in-the-loop models.</div>
+          </div>
+          <div class="fb-metrics">
+            <div class="fb-metric">
+              <div class="fb-metric-v">+Retention</div>
+              <div class="fb-metric-l">primary metric</div>
+            </div>
+            <div class="fb-metric">
+              <div class="fb-metric-v">+NPS</div>
+              <div class="fb-metric-l">secondary metric</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fb-card">
+        <div class="fb-header">
+          <div class="fb-priority p2">P2 &middot; Medium impact</div>
+          <div class="fb-title">KYC Status Transparency for Business Account</div>
+        </div>
+        <div class="fb-body">
+          <div class="fb-row">
+            <div class="fb-label">Problem</div>
+            <div class="fb-text">The "final checks" step before a business account goes live creates an anxiety window. Customers don't know if something is wrong or just slow. This drives inbound support volume and reduces confidence in the product at the exact wrong moment.</div>
+          </div>
+          <div class="fb-row">
+            <div class="fb-label">Proposed change</div>
+            <div class="fb-text">A lightweight <strong>status page</strong> (email or in-app) that shows: what's been verified, what's pending, and an estimated time. Three lines of status. No technical jargon. If there's an issue, tell them what to fix. If there isn't, show them a progress bar moving toward "Account Active."</div>
+          </div>
+          <div class="fb-row">
+            <div class="fb-label">Why this works</div>
+            <div class="fb-text">Managed waiting is fundamentally different from unmanaged waiting. Showing progress is a trust signal even when nothing has changed.</div>
+          </div>
+          <div class="fb-metrics">
+            <div class="fb-metric">
+              <div class="fb-metric-v">-Support tickets</div>
+              <div class="fb-metric-l">primary metric</div>
+            </div>
+            <div class="fb-metric">
+              <div class="fb-metric-v">+Completion rate</div>
+              <div class="fb-metric-l">secondary metric</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fb-card">
+        <div class="fb-header">
+          <div class="fb-priority p2">P2 &middot; Medium impact</div>
+          <div class="fb-title">Cross-Sell Moments in Context</div>
+        </div>
+        <div class="fb-body">
+          <div class="fb-row">
+            <div class="fb-label">Problem</div>
+            <div class="fb-text">Sleek's services (incorporation, accounting, business account, payroll) are often discovered by customers reactively. The platform doesn't use behavioral signals to surface the right service at the right moment.</div>
+          </div>
+          <div class="fb-row">
+            <div class="fb-label">Proposed change</div>
+            <div class="fb-text">Trigger-based in-app prompts at key behavioral moments: <strong>first invoice uploaded</strong> &rarr; prompt for business account integration; <strong>first payroll-related query to accountant</strong> &rarr; surface Sleek payroll; <strong>approaching financial year-end</strong> &rarr; proactive tax filing nudge. None of these should feel like ads; they should feel like the accountant remembered something for you.</div>
+          </div>
+          <div class="fb-row">
+            <div class="fb-label">Why this works</div>
+            <div class="fb-text">Timing-relevant nudges outperform generic feature announcements in B2B SaaS by a significant margin. Sleek already has the behavioral data. It's a product decision to use it.</div>
+          </div>
+          <div class="fb-metrics">
+            <div class="fb-metric">
+              <div class="fb-metric-v">+ARPU</div>
+              <div class="fb-metric-l">primary metric</div>
+            </div>
+            <div class="fb-metric">
+              <div class="fb-metric-v">+Product depth</div>
+              <div class="fb-metric-l">secondary metric</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MESSAGING -->
+<section id="messaging">
+  <div class="wrap">
+    <div class="sec-kicker fade-in">Messaging Work</div>
+    <h2 class="sec-title fade-in">Copy that works <em>harder</em> for Sleek's audience</h2>
+    <p class="sec-sub fade-in">The founders Sleek serves are time-poor and anxiety-prone about compliance. The best Sleek messaging reduces that anxiety immediately. Here are worked examples for three key moments in the customer lifecycle.</p>
+
+    <div class="msg-tabs fade-in">
+      <button class="mtab on" onclick="switchMsg('m1',this)">Incorporation</button>
+      <button class="mtab" onclick="switchMsg('m2',this)">Activation</button>
+      <button class="mtab" onclick="switchMsg('m3',this)">Retention</button>
+    </div>
+
+    <div class="mpanel on fade-in" id="m1">
+      <div class="msg-card">
+        <div class="msg-header">
+          <span class="msg-channel">Website hero copy</span>
+          <span class="msg-badge hook">Acquisition hook</span>
+        </div>
+        <div class="msg-body">
+          <div class="msg-headline">You started a business to do something you're good at. The paperwork comes free.</div>
+          <div class="msg-copy">Incorporation, accounting, payroll, and a business account: all from one platform. <strong>Most founders are fully set up in under a week.</strong> You focus on customers. We handle the rest.</div>
+          <div class="msg-rationale"><strong>Why:</strong> Leads with founder identity ("you started a business to...") before mentioning a single feature. The "comes free" framing reframes bureaucracy as an unfortunate but handled necessity. Avoids the word "easy" (which no one believes) in favor of a concrete timeline ("under a week"). The last line uses "we" on purpose to signal that a human is in the loop, not just software.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mpanel" id="m2">
+      <div class="msg-card">
+        <div class="msg-header">
+          <span class="msg-channel">Post-incorporation email, day 1</span>
+          <span class="msg-badge nurture">Activation</span>
+        </div>
+        <div class="msg-body">
+          <div class="msg-headline">You're officially a company director. Here's what that means for the next 90 days.</div>
+          <div class="msg-copy">Congratulations: your company is live. Now the slightly unsexy part. <strong>Singapore has specific requirements</strong> for new companies in their first financial year: bookkeeping from day one, AGM preparation within 6 months of financial year-end, IRAS filing by November. None of this is hard. All of it has a deadline.<br><br>Your Sleek dashboard has a checklist that maps this out for your specific company. Takes about 5 minutes to review. Worth doing this week while everything is fresh.</div>
+          <div class="msg-rationale"><strong>Why:</strong> Acknowledges the celebratory moment while pivoting to what founders actually need to know. "Slightly unsexy part" is a humanizing hedge. Specific deadlines (AGM, November) feel credible and create urgency without being alarmist. The CTA is framed as a time investment ("5 minutes") rather than a product feature.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mpanel" id="m3">
+      <div class="msg-card">
+        <div class="msg-header">
+          <span class="msg-channel">Annual renewal email</span>
+          <span class="msg-badge retain">Retention</span>
+        </div>
+        <div class="msg-body">
+          <div class="msg-headline">Your books stayed clean all year. That's harder than it sounds.</div>
+          <div class="msg-copy">This time last year you incorporated your company. Since then, your SleekBooks account has recorded [X] transactions, your secretarial filing is up to date, and your accounts are audit-ready. <strong>Your renewal comes up next month.</strong><br><br>We know there are other options. We think the combination of your dedicated accountant, integrated bookkeeping, and a business account that talks to your books is genuinely hard to replicate elsewhere. But we'll let you make that call.</div>
+          <div class="msg-rationale"><strong>Why:</strong> Opens with a compliment that the customer has actually earned (clean books through a year). The "[X] transactions" placeholder assumes personalization, which is available from SleekBooks data. The competitor acknowledgment ("we know there are other options") is deliberate: confident brands can acknowledge competition. The close is confident without being pushy.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PERSONAS -->
+<section id="personas" style="display:block;">
+  <div class="wrap">
+    <div class="sec-kicker fade-in">Audience Lens</div>
+    <h2 class="sec-title fade-in">Three distinct <em>founder types</em> Sleek serves</h2>
+    <p class="sec-sub fade-in">Sleek's audience isn't homogeneous. The product decisions and messaging that resonate with a first-time solo founder are different from those that work for a Singapore branch of a foreign company. These three profiles map the core segments.</p>
+
+    <div class="persona-grid fade-in">
+      <div class="ptab on" onclick="switchPersona('p1',this)">
+        <span class="pt-icon">🧑‍💻</span>
+        <div class="pt-name">The First-Timer</div>
+        <div class="pt-desc">Solo founder, first Singapore company. High anxiety, low compliance literacy. Wants to be told what to do.</div>
+      </div>
+      <div class="ptab" onclick="switchPersona('p2',this)">
+        <span class="pt-icon">🌏</span>
+        <div class="pt-name">The Global Operator</div>
+        <div class="pt-desc">Foreign company setting up a Singapore entity. Understands compliance abstractly, just not Singapore-specifically.</div>
+      </div>
+      <div class="ptab" onclick="switchPersona('p3',this)">
+        <span class="pt-icon">🏃</span>
+        <div class="pt-name">The Scaling Founder</div>
+        <div class="pt-desc">2-3 years in, hiring, GST-registered. Back-office is now genuinely complex. Looking for a platform that grows with them.</div>
+      </div>
+    </div>
+
+    <div class="p-output on fade-in" id="p1">
+      <div class="p-otag">The First-Timer</div>
+      <div class="p-ohd">They don't know what they don't know. That's the whole product challenge.</div>
+      <div class="p-obody">
+        <strong>What they need from Sleek:</strong> to be told what to do, in plain language, in the right order. They're not comparing features. They're asking: "Will I get into trouble if I don't do this?"
+        <ul class="p-olist">
+          <li>Messaging should lead with compliance protection, not feature names</li>
+          <li>Onboarding should be prescriptive: "Do these 4 things this week"</li>
+          <li>The dedicated accountant should be introduced early, not at tax time</li>
+          <li>SleekBooks value prop: "Your books will be ready when IRAS asks" beats "multi-currency support"</li>
+        </ul>
+      </div>
+    </div>
+    <div class="p-output" id="p2">
+      <div class="p-otag">The Global Operator</div>
+      <div class="p-ohd">They trust the category. They need to trust Sleek's Singapore-specific expertise.</div>
+      <div class="p-obody">
+        <strong>What they need from Sleek:</strong> confidence that Sleek understands Singapore's regulatory environment and won't make them look bad to their home-country finance team. Speed and low-friction setup matter. They've done this before, just not here.
+        <ul class="p-olist">
+          <li>Tone should be peer-to-peer: knowledgeable, not tutorial-style</li>
+          <li>Emphasize MAS licence and DBS safeguarding for the business account</li>
+          <li>Multi-currency accounting in SleekBooks is actually a strong differentiator for this segment</li>
+          <li>API or accounting software integrations (Xero, QuickBooks) reduce switching friction from their existing stack</li>
+        </ul>
+      </div>
+    </div>
+    <div class="p-output" id="p3">
+      <div class="p-otag">The Scaling Founder</div>
+      <div class="p-ohd">They're past the anxiety phase. They need the platform to scale without becoming a liability.</div>
+      <div class="p-obody">
+        <strong>What they need from Sleek:</strong> a platform that handles increased complexity (more staff, payroll, GST, audited accounts) without requiring them to hire a CFO. They're evaluating Sleek against enterprise accounting software.
+        <ul class="p-olist">
+          <li>Payroll and GST filing become high-value add at this stage</li>
+          <li>The human accountant relationship matters most here: a named professional who knows their business</li>
+          <li>Expansion into other Sleek markets (HK, AU, UK) is a genuine retention hook if they're internationalizing</li>
+          <li>Unaudited vs audited financial statements is a real decision they're making; Sleek should have a clear recommendation flow</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GROWTH -->
+<section id="growth">
+  <div class="wrap">
+    <div class="sec-kicker fade-in">Growth Ideas</div>
+    <h2 class="sec-title fade-in">Where the next layer of growth <em>actually lives</em></h2>
+    <p class="sec-sub fade-in">Sleek's acquisition is working. These are bets on deepening the relationship with existing customers and converting single-service users into platform users, which is where the ARPU and retention dynamics change.</p>
+
+    <div class="idea-list fade-in">
+      <div class="idea">
+        <div class="idea-num">01</div>
+        <div>
+          <div class="idea-title">Compliance Calendar as a Product Surface</div>
+          <div class="idea-body">Singapore's compliance calendar is predictable: AGM, IRAS filing by 30 November, GST filings (quarterly for registered companies), annual return deadlines. Build this calendar into the Sleek dashboard as a persistent object, not a one-time onboarding screen. <strong>Every deadline that's approaching becomes a natural upsell moment</strong> for the relevant service, without ever feeling promotional. "Your AGM prep is due in 60 days. Your Sleek accountant can prepare your financial statements now."</div>
+          <div class="idea-tags">
+            <span class="idea-tag medium">Medium lift</span>
+            <span class="idea-tag data">Uses existing data</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="idea">
+        <div class="idea-num">02</div>
+        <div>
+          <div class="idea-title">Partner Ecosystem as a Retention Flywheel</div>
+          <div class="idea-body">Sleek offers SGD 6,000+ in partner perks (AWS, Notion, etc.) as an incorporation benefit. This is underused. The right framing: <strong>Sleek is not just compliance infrastructure, it's the best first-year business toolkit in Southeast Asia.</strong> A curated "tools your business needs in year one" dashboard widget, updated as partner deals change, gives customers a reason to check back in outside of compliance windows. Each partner referral also has revenue potential.</div>
+          <div class="idea-tags">
+            <span class="idea-tag quick">Lower lift</span>
+            <span class="idea-tag data">Drives engagement</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="idea">
+        <div class="idea-num">03</div>
+        <div>
+          <div class="idea-title">Founder Communities as Distribution</div>
+          <div class="idea-body">Sleek's net promoter base is likely strong among Singapore's founder community (this is an assumption based on Trustpilot positioning, but worth testing). A <strong>structured referral program</strong> built around accountant intros, not product discounts, would differentiate. "Refer a founder. We'll give them 30 minutes with your accountant to answer any compliance question." High perceived value, low cost, and it puts the human relationship at the center of acquisition instead of a price cut.</div>
+          <div class="idea-tags">
+            <span class="idea-tag medium">Medium lift</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="idea">
+        <div class="idea-num">04</div>
+        <div>
+          <div class="idea-title">The "Health Score" for Small Business Finance</div>
+          <div class="idea-body">SleekBooks has all the data to build a simple financial health score for each business: receivables aging, cash runway, expense categories, GST exposure. <strong>Surfacing this score in the dashboard</strong> would give founders a reason to log in outside of compliance events, create a conversation starter for accountants, and position Sleek as an active financial partner rather than a passive record-keeper. This is a medium-term product bet, but the data foundation already exists.</div>
+          <div class="idea-tags">
+            <span class="idea-tag long">Longer lift</span>
+            <span class="idea-tag data">High-value surface</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OTHER WORK -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-kicker fade-in">Other Relevant Work</div>
+    <h2 class="sec-title fade-in">Selected projects, <em>fintech-focused</em></h2>
+    <p class="sec-sub fade-in">Work done for other companies in payments, banking, and financial infrastructure. Each is linked to the full project page.</p>
+
+    <div class="work-grid fade-in">
+      <a href="https://bhanuexcalibur.github.io/CashFree/" target="_blank" class="wcard">
+        <div class="wcard-co">Cashfree</div>
+        <div class="wcard-title">Messaging audit &amp; GTM brief for payments infrastructure</div>
+        <div class="wcard-desc">Positioning work and go-to-market brief for a payments platform serving Indian SMEs and enterprises.</div>
+        <div class="wcard-link">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          View project
+        </div>
+      </a>
+
+      <a href="https://bhanuexcalibur.github.io/Razorpay/" target="_blank" class="wcard">
+        <div class="wcard-co">Razorpay</div>
+        <div class="wcard-title">Product marketing PoW for payments platform</div>
+        <div class="wcard-desc">User personas, messaging frameworks, and growth opportunities for India's leading payments infrastructure provider.</div>
+        <div class="wcard-link">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          View project
+        </div>
+      </a>
+
+      <a href="https://bhanuexcalibur.github.io/RevolutBusiness/" target="_blank" class="wcard">
+        <div class="wcard-co">Revolut Business</div>
+        <div class="wcard-title">GTM strategy for SME banking product</div>
+        <div class="wcard-desc">Go-to-market work for Revolut Business's expansion into the SME segment, including acquisition campaigns and retention messaging.</div>
+        <div class="wcard-link">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          View project
+        </div>
+      </a>
+
+      <a href="https://bhanuexcalibur.github.io/RelayFi_PoW/" target="_blank" class="wcard">
+        <div class="wcard-co">RelayFi</div>
+        <div class="wcard-title">Product marketing for business banking</div>
+        <div class="wcard-desc">Positioning and messaging work for a US-based SME business banking platform with multi-entity account management.</div>
+        <div class="wcard-link">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          View project
+        </div>
+      </a>
+
+      <a href="https://bhanuexcalibur.github.io/ChargeBee/" target="_blank" class="wcard">
+        <div class="wcard-co">ChargeBee</div>
+        <div class="wcard-title">Subscription billing platform positioning</div>
+        <div class="wcard-desc">Messaging and GTM work for a SaaS billing platform, with focus on SMB acquisition and reducing billing-related churn.</div>
+        <div class="wcard-link">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          View project
+        </div>
+      </a>
+
+      <a href="https://bhanuexcalibur.github.io/Stripe/" target="_blank" class="wcard">
+        <div class="wcard-co">Stripe</div>
+        <div class="wcard-title">Pricing PMM work for Stripe</div>
+        <div class="wcard-desc">Strategic product marketing work for Stripe's pricing tier, including positioning against competitors and developer-segment messaging.</div>
+        <div class="wcard-link">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          View project
+        </div>
+      </a>
+
+      <a href="https://bhanuexcalibur.github.io/smallcase/" target="_blank" class="wcard">
+        <div class="wcard-co">smallcase</div>
+        <div class="wcard-title">Retail investing platform GTM</div>
+        <div class="wcard-desc">Growth and messaging strategy for a retail investment platform, focused on reducing first-investment friction for first-time investors.</div>
+        <div class="wcard-link">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          View project
+        </div>
+      </a>
+
+      <a href="https://bhanuexcalibur.github.io/Revolut-Used-Gone-Campaign/" target="_blank" class="wcard">
+        <div class="wcard-co">Revolut</div>
+        <div class="wcard-title">Used Gone campaign concept</div>
+        <div class="wcard-desc">Creative campaign concept for Revolut's consumer product, built around behavioral triggers and dormant user reactivation.</div>
+        <div class="wcard-link">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          View project
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-i">
+    <div class="footer-brand">Bhanu Kumar &middot; 2025</div>
+    <div class="footer-links">
+      <a href="mailto:bhanukumar0902@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/bhanuexcalibur" target="_blank">LinkedIn</a>
+      <a href="https://drive.google.com/file/d/19OUPvLM5PK-Wslx9KpT8XpWXA01b8Bvq/view" target="_blank">Resume</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Reading bar
+const rbar=document.getElementById('rbar');
+window.addEventListener('scroll',()=>{
+  const s=document.documentElement;
+  const p=(s.scrollTop/(s.scrollHeight-s.clientHeight))*100;
+  rbar.style.width=p+'%';
+});
+
+// Hamburger
+const hmb=document.getElementById('hmb');
+const mob=document.getElementById('mobmenu');
+hmb.addEventListener('click',()=>{hmb.classList.toggle('open');mob.classList.toggle('open');});
+function closeMob(){hmb.classList.remove('open');mob.classList.remove('open');}
+
+// Journey tabs
+function switchJourney(id,btn){
+  document.querySelectorAll('.jpanel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.jtab').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+
+// Messaging tabs
+function switchMsg(id,btn){
+  document.querySelectorAll('.mpanel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.mtab').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+
+// Persona tabs
+function switchPersona(id,btn){
+  document.querySelectorAll('.p-output').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.ptab').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+
+// Fade-in on scroll
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});
+},{threshold:0.08});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
